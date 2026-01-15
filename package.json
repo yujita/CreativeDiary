@@ -1,0 +1,24 @@
+{
+  "name": "creativediary",
+  "version": "1.0.0",
+  "description": "AI Chat to Notion webhook for CreativeDiary",
+  "scripts": {
+    "build": "node esbuild.config.js",
+    "watch": "node esbuild.config.js --watch",
+    "push": "npm run build && npx clasp push",
+    "deploy": "npm run push && npx clasp deploy",
+    "open": "npx clasp open",
+    "logs": "npx clasp logs",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@google/clasp": "^3.1.3",
+    "@types/google-apps-script": "^2.0.8",
+    "esbuild": "^0.27.2",
+    "esbuild-gas-plugin": "^0.10.0",
+    "typescript": "^5.9.3"
+  }
+}

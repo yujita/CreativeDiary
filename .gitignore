@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.clasp.json
+*.log
+
+# Test data with secrets (keep .example.json)
+test-data.json
+test-data-simple.json
+
+# GPTs schema with real URLs
+gpts-action-schema.json
+
+# Environment
+.env
+
+# Claude Code
+.claude/
+
+# Windows artifacts
+nul

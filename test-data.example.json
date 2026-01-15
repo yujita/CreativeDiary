@@ -1,0 +1,7 @@
+{
+  "title": "サンプル記事",
+  "body": "# サンプル記事\n\nこれはサンプルの記事です。\n\n## セクション1\n\n- 項目1\n- 項目2\n\n## コード例\n\n```typescript\nconst message: string = \"Hello\";\nconsole.log(message);\n```",
+  "summary": "サンプル記事の要約文です",
+  "importance": 3,
+  "tags": ["サンプル", "テスト"]
+}

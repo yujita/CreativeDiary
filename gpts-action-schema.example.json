@@ -1,0 +1,115 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CreativeDiary API",
+    "description": "学習内容をNotionのCreativeDiaryに記録するAPI",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID"
+    }
+  ],
+  "paths": {
+    "/exec": {
+      "post": {
+        "operationId": "createDiaryEntry",
+        "summary": "学習記事をCreativeDiaryに記録",
+        "description": "タイトル、本文（Markdown）、要約、重要度、タグを指定して、Notionに記事ページとデータベースレコードを作成します。",
+        "parameters": [
+          {
+            "name": "secret",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Webhook認証用シークレット"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["title", "body", "summary", "importance", "tags"],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "description": "記事のタイトル（日付は自動付与されます）",
+                    "example": "TypeScript入門"
+                  },
+                  "body": {
+                    "type": "string",
+                    "description": "記事本文（Markdown形式）。見出し、リスト、コードブロックなどが使用可能。",
+                    "example": "# TypeScript入門\n\nTypeScriptはJavaScriptに型を追加した言語です。\n\n## メリット\n\n- 型安全性\n- IDEサポート"
+                  },
+                  "summary": {
+                    "type": "string",
+                    "description": "記事の要約（50文字程度推奨）",
+                    "example": "TypeScriptの基本と型システムのメリットについて"
+                  },
+                  "importance": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5,
+                    "description": "重要度（1-5）。5が最重要。★表示に変換されます。",
+                    "example": 4
+                  },
+                  "tags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "タグの配列（カテゴリ分類用）",
+                    "example": ["TypeScript", "プログラミング", "学習"]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功時のレスポンス",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "description": "処理成功フラグ"
+                    },
+                    "result": {
+                      "type": "object",
+                      "properties": {
+                        "articlePageId": {
+                          "type": "string",
+                          "description": "作成された記事ページのID"
+                        },
+                        "articlePageUrl": {
+                          "type": "string",
+                          "description": "作成された記事ページのURL"
+                        },
+                        "databaseRecordId": {
+                          "type": "string",
+                          "description": "作成されたDBレコードのID"
+                        }
+                      }
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "エラーメッセージ（失敗時のみ）"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
